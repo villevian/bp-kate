@@ -24,14 +24,14 @@ h1{font-size:28px;line-height:1.2;margin:6px 0 8px}h2{font-size:20px;margin:0 0 
 .big{font-size:44px;font-weight:800;line-height:1}.big small{font-size:15px;font-weight:600;color:#6a7590;margin-left:4px}
 .zone{position:relative;height:12px;border-radius:99px;margin:16px 0 6px;background:linear-gradient(90deg,#ffe3d6 0 33.3%,#fff1c7 33.3% 55.5%,#dff3e4 55.5% 77.7%,#d9ecff 77.7%)}.zone b.raw{background:none;border-left:3px dashed #1d2433;width:0}
 .zone b{position:absolute;top:-6px;width:4px;height:24px;background:#1d2433;border-radius:2px;transform:translateX(-50%);transition:left 1.2s}
-.zl{position:relative;height:16px;font-size:11px;color:#6a7590}.zl span{position:absolute;transform:translateX(-50%);white-space:nowrap}.leg{font-size:12px;color:#6a7590;margin-top:6px}
+.zl{display:grid;grid-template-columns:33.3% 22.2% 22.2% 22.3%;font-size:11px;line-height:1.3;color:#6a7590}.zl span{padding-right:4px}.spgrid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:32px;align-items:start}.spgrid>div{min-width:0}@media(max-width:820px){.spgrid{grid-template-columns:minmax(0,1fr)}}.leg{font-size:12px;color:#6a7590;margin-top:6px}
 .focus{border:2px solid #ffd7a8;background:#fffaf3}.focus .fi{display:flex;flex-direction:column;gap:2px;padding:10px 0;border-top:1px solid #f6e6d0}.focus .fi:first-of-type{border-top:0}.focus .fi span{font-size:14px;color:#4a5570}
-.hist{display:flex;align-items:flex-end;gap:30px;padding-left:12px;height:70px;margin-top:14px;border-bottom:1px solid #e6e9f1}
-.hist div{flex:0 0 34px;background:#c9d7f5;border-radius:6px 6px 0 0;position:relative}.hist div.cur{background:#4a78e0}
-.hist div span{position:absolute;top:100%;margin-top:4px;text-align:center;line-height:1.25;left:50%;transform:translateX(-50%);font-size:10px;color:#6a7590;white-space:nowrap}
-.hist div em{position:absolute;top:-17px;left:50%;transform:translateX(-50%);font-size:11px;font-style:normal;font-weight:700}
-.stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:28px}.stat div{min-width:0;background:#f7f9fd;border-radius:12px;padding:10px 12px}
-.stat b{display:block;font-size:20px}.stat span{font-size:12px;color:#6a7590}
+.hist{display:flex;align-items:flex-end;gap:6px;padding:22px 2px 0;height:96px;margin-top:10px;border-bottom:1px solid #e6e9f1}
+.hist div{flex:1 1 0;max-width:44px;min-width:0;background:#c9d7f5;border-radius:6px 6px 0 0;position:relative}.hist div.cur{background:#4a78e0}
+.hist div span{position:absolute;top:100%;margin-top:5px;text-align:center;line-height:1.25;left:50%;transform:translateX(-50%);font-size:clamp(8px,1.6vw,10px);color:#6a7590;white-space:nowrap}
+.hist div em{position:absolute;top:-17px;left:50%;transform:translateX(-50%);font-size:clamp(9px,1.8vw,11px);font-style:normal;font-weight:700}
+.stat{display:flex;flex-direction:column;gap:8px;margin-top:20px}.stat div{display:flex;align-items:baseline;gap:12px;background:#f7f9fd;border-radius:12px;padding:10px 14px}
+.stat b{flex:0 0 64px;font-size:22px;white-space:nowrap}.stat span{font-size:13px;color:#6a7590;line-height:1.35}
 ul{padding-left:20px;margin:6px 0}li{margin:4px 0}
 .ok li::marker{content:"✓  ";color:#2f9d5b;font-weight:700}
 table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;margin-top:6px}
@@ -47,14 +47,13 @@ summary:after{content:"+";color:#4a78e0;font-size:20px;line-height:1}details[ope
 pre.pr{white-space:pre-wrap;background:#f7f9fd;border:1px solid #e6e9f1;border-radius:12px;padding:14px;font:14px/1.55 inherit;font-family:inherit;margin:10px 0}.cp{border:0;background:#4a78e0;color:#fff;font-weight:700;border-radius:10px;padding:11px 16px;min-height:44px;cursor:pointer}.cp+a{margin-left:12px;color:#4a78e0;font-weight:600}
 nav.top{display:flex;justify-content:space-between;margin:0 0 12px}nav.top a{color:#4a78e0;font-weight:700;text-decoration:none;padding:10px 4px;min-height:44px}
 footer{text-align:center;color:#8a93a8;font-size:13px;margin-top:34px}
-</style><style id="pinfix">/* level scale: "You" and "Goal" labels on separate rows, kept inside the scale */
+/* level scale: "You" and "Goal" labels on separate rows, kept inside the scale */
 .scale:has(> .pin){margin-top:66px}
 .pin{top:auto;bottom:6px;line-height:1.25;text-align:center;transform:translateX(calc(-50% + var(--dx,0px)))}
 .pin:after{transform:translateX(calc(-1 * var(--dx,0px)))}
 .pin.now{z-index:3}.pin.goal{z-index:2}.pin.goal:after{height:44px}
 .pin.now .pt{background:#fff;padding:1px 5px;border-radius:6px;box-shadow:0 0 0 2px #fff}
-.pin.wrap{white-space:normal}
-</style></head><body><div class="wrap">
+.pin.wrap{white-space:normal}</style></head><body><div class="wrap">
 <nav class="top"><a href="../index.html" style="display:inline-flex;align-items:center;gap:6px;background:#fff;border:1.5px solid #d0d5e2;border-radius:12px;padding:9px 16px;min-height:44px;font-weight:700;text-decoration:none;box-shadow:0 1px 3px rgba(20,30,60,.08)">🏠 My dashboard</a><a href="index.html">📅 All feedback</a></nav><header><div class="kick">Lesson feedback · 15 December 2026</div><h1>Confirming an order: a Slack message to a client</h1><p class="lead">A writing lesson: how to confirm an order in a shared Slack channel with a client. You already knew most of the business words (invoice, payment terms, discount, T&Cs), you filled in Anna’s message almost without help, and you built your own confirmation for Ms Liang with the right parts in the right order. The main thing to work on now is the small words: <i>the</i>, <i>a</i>, <i>to</i>, and the verb after <i>he / she / they</i>.</p></header><div class="card focus"><h2>🎯 Our focus now</h2><p class="muted" style="margin:-4px 0 10px">What we practise in every lesson and every homework until it becomes automatic.</p><div class="fi"><b>1. The small words: a / an / the</b><span><i>the weather, a long trip, a different country, your warehouse</i>. A singular noun almost never stands alone.</span></div><div class="fi"><b>2. The verb after the subject</b><span>he / she / it + <b>-s</b>: <i>Mr Chahal understands</i>. Plural + <b>are</b>: <i>the printers are coming</i>. Negative with <b>don’t / doesn’t</b>: <i>the cat doesn’t go</i>.</span></div><div class="fi"><b>3. The right word, not the Ukrainian one</b><span><i>miserable weather</i> (not embarrassed), <i>time to recover</i> (not renovation), <i>approval</i> (not approvement), <i>longer than I expected</i>.</span></div></div>
 
 <div class="card"><h2>Where you are now</h2>
@@ -65,9 +64,9 @@ footer{text-align:center;color:#8a93a8;font-size:13px;margin-top:34px}
 <p class="muted">Starting point on this page. AI estimate from the lesson recording (CEFR descriptors), checked by your teacher. Part of the lesson was in Ukrainian, so the estimate is approximate.</p></div>
 
 <div class="card"><h2>Your speaking speed</h2>
-<div class="grid"><div><div class="big">78<small>words / min</small></div>
-<div class="zone"><b style="left:38.9%"></b><b class="raw" style="left:43.3%"></b></div><div class="zl"><span style="left:16%">&lt; 60 slow</span><span style="left:44%">60–100 B1</span><span style="left:67%">100–140 B2</span><span style="left:89%">140+ fluent</span></div><div class="leg">▌ your real pace without uh (≈70) · ┆ total with uh (78)</div>
-<div class="stat"><div><b>10</b><span>uh / um per 100 words · goal &lt; 8</span></div><div><b>≈70</b><span>words / min without uh</span></div><div><b>40%</b><span>of the lesson you spoke · goal 60%</span></div></div></div>
+<div class="spgrid"><div><div class="big">78<small>words / min</small></div>
+<div class="zone"><b style="left:38.9%"></b><b class="raw" style="left:43.3%"></b></div><div class="zl"><span>&lt; 60<br>slow</span><span>60–100<br>B1</span><span>100–140<br>B2</span><span>140+<br>fluent</span></div><div class="leg">▌ your real pace without uh (≈70) · ┆ total with uh (78)</div>
+<div class="stat"><div><b>10</b><span>uh / um per 100 words · goal &lt; 8</span></div><div><b>≈70</b><span>words / min without uh</span></div><div><b>40%</b><span>your speaking time (you vs teacher) · goal 60%</span></div></div></div>
 <div><div class="muted">Your speaking speed progress</div><div class="hist"><div class="cur" style="height:55%"><em>78</em><span>15.12</span></div></div><div style="height:34px"></div><p class="muted" style="margin:0;font-size:13px">First measurement. Most of your speaking today was reading and building a message, which is always slower than free talk.</p></div></div>
 <div class="tip"><b>A good start for B1.</b> When you build a sentence, you often repeat the start: <i>It’s. It’s a. It’s…</i> Try to say the whole idea in your head first, then say it once. A thinking phrase helps too: <i>Let me think… / So…</i></div></div>
 
